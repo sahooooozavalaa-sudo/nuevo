@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para mi amorcito ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #101e39, #253d61, #54799b);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* ESTRELLAS */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    color: #fff3cc;
+    animation: sparkle 3s infinite ease-in-out;
+}
+
+@keyframes sparkle {
+    0%,100% {
+        opacity: .2;
+        transform: scale(.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* CONTENIDO PRINCIPAL */
+
+main {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100vh;
+    padding: 55px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.tag {
+    color: #d7e8ff;
+    letter-spacing: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(55px, 9vw, 95px);
+    font-weight: normal;
+    color: #e4efff;
+    text-shadow: 0 0 25px #a8d4ff66;
+}
+
+.subtitle {
+    margin-top: 12px;
+    color: #d5e4f7;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+}
+
+.divider {
+    width: 100px;
+    height: 1px;
+    background: #e6c98e;
+    margin: 35px auto;
+}
+
+/* CUENTA REGRESIVA */
+
+.countdown-title {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #f0d9aa;
+    margin-bottom: 20px;
+}
+
+.countdown {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.time {
+    background: #ffffff12;
+    border: 1px solid #ffffff35;
+    border-radius: 15px;
+    padding: 17px 20px;
+    min-width: 80px;
+    backdrop-filter: blur(10px);
+}
+
+.time strong {
+    display: block;
+    font-size: 30px;
+    color: #fff;
+    font-weight: 500;
+}
+
+.time span {
+    font-size: 10px;
+    color: #d8e7fa;
+    letter-spacing: 2px;
+}
+
+.message {
+    margin-top: 35px;
+    color: #dce9f8;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    max-width: 450px;
+    line-height: 1.8;
+}
+
+/* BOTONES */
+
+button {
+    margin-top: 35px;
+    border: 1px solid #f0d9aa;
+    background: #f0d9aa;
+    color: #233754;
+    border-radius: 30px;
+    padding: 15px 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: transparent;
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* SECCIÓN DE LOS 12 DESEOS */
+
+.wishes {
+    display: none;
+    width: 100%;
+    max-width: 600px;
+    margin-top: 55px;
+    animation: appear .8s ease;
+}
+
+.wishes.show {
+    display: block;
+}
+
+.wishes h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 52px;
+    font-weight: normal;
+    color: #f5dfb4;
+    margin-bottom: 12px;
+}
+
+.wishes-intro {
+    color: #dce9f8;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+}
+
+.wish-card {
+    min-height: 210px;
+    padding: 35px 25px;
+    border: 1px solid #ffffff55;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #ffffff20, #ffffff08);
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 35px #0002;
+}
+
+.wish-number {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #f0d9aa;
+    margin-bottom: 22px;
+}
+
+#wishText {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    line-height: 1.9;
+    color: #fff;
+    font-style: italic;
+    animation: appear .5s ease;
+}
+
+.wish-heart {
+    color: #f2d6df;
+    font-size: 27px;
+    margin-top: 18px;
+}
+
+.progress {
+    color: #dce9f8;
+    font-size: 12px;
+    margin-top: 22px;
+    letter-spacing: 1px;
+}
+
+.wish-button {
+    margin-top: 25px;
+}
+
+/* ANIMACIONES */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* PIE DE PÁGINA */
+
+.footer {
+    margin-top: 55px;
+    font-size: 11px;
+    color: #d7e5f5;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+
+.heart {
+    color: #f2d6df;
+    font-size: 20px;
+}
+
+/* FUEGOS ARTIFICIALES */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* CELULARES */
+
+@media(max-width:500px) {
+
+    main {
+        padding: 45px 17px;
+    }
+
+    .time {
+        min-width: 65px;
+        padding: 13px 10px;
+    }
+
+    .time strong {
+        font-size: 24px;
+    }
+
+    .wishes h2 {
+        font-size: 44px;
+    }
+
+    .wish-card {
+        padding: 25px 18px;
+    }
+
+    #wishText {
+        font-size: 17px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FONDO DE ESTRELLAS -->
+
+<div class="stars" id="stars"></div>
+
+<!-- FUEGOS ARTIFICIALES -->
+
+<canvas id="fireworks"></canvas>
+
+<main>
+
+    <!-- PORTADA -->
+
+    <div class="tag">
+        31 DE DICIEMBRE · 2026
+    </div>
+
+    <h1>Para mi amorcito</h1>
+
+    <p class="subtitle">
+        Un año termina, pero mis ganas de seguir contigo no.
+    </p>
+
+    <div class="divider"></div>
+
+    <!-- CUENTA REGRESIVA -->
+
+    <p class="countdown-title" id="countdownTitle">
+        FALTAN PARA RECIBIR EL 2027
+    </p>
+
+    <div class="countdown">
+
+        <div class="time">
+            <strong id="days">00</strong>
+            <span>DÍAS</span>
+        </div>
+
+        <div class="time">
+            <strong id="hours">00</strong>
+            <span>HORAS</span>
+        </div>
+
+        <div class="time">
+            <strong id="minutes">00</strong>
+            <span>MINUTOS</span>
+        </div>
+
+        <div class="time">
+            <strong id="seconds">00</strong>
+            <span>SEGUNDOS</span>
+        </div>
+
+    </div>
+
+    <p class="message">
+        De todas las cosas bonitas que me dejó este año,
+        tú eres una de mis favoritas.
+    </p>
+
+    <!-- BOTÓN PRINCIPAL -->
+
+    <button onclick="showWishes()">
+        Descubre tus 12 deseos ♡
+    </button>
+
+    <!-- LOS 12 DESEOS -->
+
+    <section class="wishes" id="wishes">
+
+        <h2>12 deseos para nosotros</h2>
+
+        <p class="wishes-intro">
+            Preparé 12 deseitos para este nuevo año.
+            Cada uno guarda algo bonito que quiero
+            para nosotros. Si presionas los podras ver.
+        </p>
+
+        <div class="wish-card">
+
+            <div class="wish-number" id="wishNumber">
+                DESEO 01 DE 12
+            </div>
+
+            <p id="wishText">
+                Aquí aparecerá el primer deseo...
+            </p>
+
+            <div class="wish-heart">♡</div>
+
+        </div>
+
+        <p class="progress" id="progress">
+            0 de 12 deseos descubiertos
+        </p>
+
+        <button class="wish-button" id="wishButton"
+            onclick="nextWish()">
+            Abrir el primer deseo ♡
+        </button>
+
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+
+    <div class="footer">
+        MI PERSONA FAVORITA · 2027
+
+        <br><br>
+
+        <span class="heart">♡</span>
+    </div>
+
+</main>
+
+<script>
+
+/* CREAR ESTRELLITAS */
+
+const stars = document.getElementById('stars');
+
+for(let i = 0; i < 65; i++){
+
+    const star = document.createElement('span');
+
+    star.className = 'star';
+    star.innerHTML = '✦';
+
+    star.style.left = Math.random()*100 + '%';
+    star.style.top = Math.random()*100 + '%';
+
+    star.style.fontSize =
+        (Math.random()*10+5) + 'px';
+
+    star.style.animationDelay =
+        Math.random()*3 + 's';
+
+    stars.appendChild(star);
+
+}
+
+
+/* CUENTA REGRESIVA AL 2027 */
+
+const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+
+function countdown(){
+
+    const now = Date.now();
+
+    let difference = target - now;
+
+    if(difference <= 0){
+
+        document.getElementById('countdownTitle').textContent =
+            '¡FELIZ AÑO NUEVO, MI AMOR!';
+
+        ['days','hours','minutes','seconds'].forEach(id=>{
+            document.getElementById(id).textContent = '00';
+        });
+
+        return;
+    }
+
+    const days = Math.floor(
+        difference/(1000*60*60*24)
+    );
+
+    const hours = Math.floor(
+        (difference/(1000*60*60))%24
+    );
+
+    const minutes = Math.floor(
+        (difference/(1000*60))%60
+    );
+
+    const seconds = Math.floor(
+        (difference/1000)%60
+    );
+
+    document.getElementById('days').textContent = days;
+
+    document.getElementById('hours').textContent =
+        String(hours).padStart(2,'0');
+
+    document.getElementById('minutes').textContent =
+        String(minutes).padStart(2,'0');
+
+    document.getElementById('seconds').textContent =
+        String(seconds).padStart(2,'0');
+
+}
+
+countdown();
+
+setInterval(countdown,1000);
+
+
+/* LOS 12 DESEOS */
+
+const wishes = [
+
+    "Deseo que este año podamos compartir muchísimos momentos bonitos y crear recuerdos que siempre llevemos en nuestro corazón. ♡",
+
+    "Deseo que podamos vernos mucho más, abrazarnos y disfrutar de esos momentos que tanto esperamos.",
+
+    "Deseo que nunca nos falten motivos para sonreír y que incluso en los días difíciles sepamos comprendernos.",
+
+    "Deseo que Diosito te cuide siempre, te acompañe en cada paso y te permita cumplir todas tus metas.",
+
+    "Deseo seguir conociendo cada parte de ti, seguir descubriendo cosas nuevas y enamorarme cada día más de ti.",
+
+    "Deseo que tengamos muchísimas primeras veces juntos, experiencias bonitas y aventuras que algún día recordemos con una sonrisa.",
+
+    "Deseo que nunca perdamos esas ganas de hablarnos, contarnos nuestras cositas y hacernos sentir cerca aunque no podamos estar juntos.",
+
+    "Deseo que este año esté lleno de éxitos para ti, porque de verdad quiero verte cumplir todo lo que te propones.",
+
+    "Deseo que tengamos paciencia el uno con el otro, que aprendamos juntos y que siempre encontremos la manera de entendernos.",
+
+    "Deseo que nunca dudes de lo importante que eres para mí y de lo muchísimo que te amo.",
+
+    "Deseo que podamos celebrar muchos más fines de año juntos y que cada nuevo comienzo nos encuentre eligiéndonos nuevamente.",
+
+    "Y mi último deseo es que este 2027 nos regale muchísimas razones para seguir siendo felices juntos. Te amo, mi amorcito. ♡"
+
+];
+
+let currentWish = 0;
+
+
+/* MOSTRAR LA SECCIÓN */
+
+function showWishes(){
+
+    const section = document.getElementById('wishes');
+
+    section.classList.add('show');
+
+    section.scrollIntoView({
+        behavior:'smooth',
+        block:'center'
+    });
+
+}
+
+
+/* DESCUBRIR LOS DESEOS */
+
+function nextWish(){
+
+    if(currentWish >= wishes.length){
+        return;
+    }
+
+    const wishText = document.getElementById('wishText');
+
+    const wishNumber = document.getElementById('wishNumber');
+
+    const progress = document.getElementById('progress');
+
+    const button = document.getElementById('wishButton');
+
+    wishText.style.animation = 'none';
+
+    void wishText.offsetWidth;
+
+    wishText.style.animation = 'appear .5s ease';
+
+    wishNumber.textContent =
+        `DESEO ${String(currentWish + 1).padStart(2,'0')} DE 12`;
+
+    wishText.textContent = wishes[currentWish];
+
+    currentWish++;
+
+    progress.textContent =
+        `${currentWish} de 12 deseos descubiertos`;
+
+    if(currentWish === wishes.length){
+
+        button.textContent = 'Volver a leer mis deseos ♡';
+
+        button.onclick = restartWishes;
+
+    } else {
+
+        button.textContent = 'Descubrir otro deseo ♡';
+
+    }
+
+}
+
+
+/* VOLVER A EMPEZAR */
+
+function restartWishes(){
+
+    currentWish = 0;
+
+    document.getElementById('wishText').textContent =
+        'Aquí aparecerá tu primer deseo...';
+
+    document.getElementById('wishNumber').textContent =
+        'DESEO 01 DE 12';
+
+    document.getElementById('progress').textContent =
+        '0 de 12 deseos descubiertos';
+
+    const button = document.getElementById('wishButton');
+
+    button.textContent = 'Abrir mi primer deseo ♡';
+
+    button.onclick = nextWish;
+
+}
+
+
+/* FUEGOS ARTIFICIALES */
+
+const canvas = document.getElementById('fireworks');
+
+const ctx = canvas.getContext('2d');
+
+function resize(){
+
+    canvas.width = window.innerWidth;
+
+    canvas.height = window.innerHeight;
+
+}
+
+resize();
+
+window.addEventListener('resize',resize);
+
+let particles = [];
+
+
+function firework(){
+
+    const x = Math.random()*canvas.width;
+
+    const y = Math.random()*canvas.height*.6;
+
+    const colors = [
+        '#f5dca5',
+        '#c5e5ff',
+        '#ffffff',
+        '#b9c8f5'
+    ];
+
+    for(let i=0;i<45;i++){
+
+        const angle = Math.PI*2*i/45;
+
+        const speed = Math.random()*3+1;
+
+        particles.push({
+
+            x,
+            y,
+
+            vx:Math.cos(angle)*speed,
+
+            vy:Math.sin(angle)*speed,
+
+            life:70,
+
+            color:colors[
+                Math.floor(Math.random()*colors.length)
+            ]
+
+        });
+
+    }
+
+}
+
+
+function animate(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    particles.forEach((p)=>{
+
+        p.x += p.vx;
+
+        p.y += p.vy;
+
+        p.life--;
+
+        ctx.globalAlpha = p.life/70;
+
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+
+        ctx.arc(p.x,p.y,2,0,Math.PI*2);
+
+        ctx.fill();
+
+    });
+
+    particles = particles.filter(p=>p.life>0);
+
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(animate);
+
+}
+
+animate();
+
+setInterval(firework,1800);
+
+</script>
+
+</body>
+</html>
